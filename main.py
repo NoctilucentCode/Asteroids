@@ -1,9 +1,10 @@
 ### Import Libraries ###
+from tokenize import group
+
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
 from player import Player
-
 
 
 
@@ -17,10 +18,18 @@ def main():
     pygame.time.Clock()
     dt = 0.0
 
+    ### Anti Clutter Code ###
+    drawable = pygame.sprite.Group()
+    updatable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+
+
     ### Game Window Setup ###
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     Clock = pygame.time.Clock()
+
+
 
     
     ### Main Game Loop ###
@@ -28,8 +37,9 @@ def main():
         ### Screen Refresh ###
         log_state()
         screen.fill("black")
-        player.draw(screen)
-        player.update(dt)
+        for drawing in drawable:
+            drawing.draw(screen)
+        updatable.update(dt)
         pygame.display.flip()
         ### Event Handling ###
         for event in pygame.event.get():
