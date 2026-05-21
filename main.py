@@ -9,20 +9,27 @@ from logger import log_state
 
 
 def main():
-    pygame.init()
     print("Starting Asteroids with pygame version: VERSION")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
-    pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    pygame.init()
+    pygame.time.Clock()
+    dt = 0.0
+
+
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     while True:
         log_state()
         for event in pygame.event.get():
-            pass
-        for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-    fill("black")
-    pygame.display.flip()
+        
+        # Frame rate control
+        dt = pygame.time.Clock().tick(60) / 1000.0
+
+        # Screen Refresh
+        screen.fill("black")
+        pygame.display.flip()
 
 
 
