@@ -24,6 +24,7 @@ class Asteroid(CircleShape):
             return
         else:
             log_event("asteroid_split")
+            random.uniform(20, 50)
             velocity1 = pygame.Vector2(random.uniform(20, 50), random.uniform(20, 50))
             velocity2 = pygame.Vector2(random.uniform(20, 50), random.uniform(20, 50))
             asteroid1 = Asteroid(self.position.x, self.position.y, self.radius - ASTEROID_MIN_RADIUS)
